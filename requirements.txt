@@ -1,0 +1,8 @@
+# Install the CUDA build of torch appropriate for your system for fitting.
+torch==2.5.1
+transformers==4.57.6
+numpy==1.26.4
+Pillow==11.3.0
+safetensors>=0.4.3
+opencv-python>=4.10,<5
+pyarrow>=15

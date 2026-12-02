@@ -1,0 +1,8 @@
+{
+  "hypothesis": "At the same 732 caption budget, replace 132 supported-tail D42 images with disjoint near-neighbor contrast pairs to teach visible distinctions inside similar image neighborhoods.",
+  "scope": "Train pixels only; neither local difference nor organ similarity is an annotation. No validation, caption or class input.",
+  "core": "Replay original D42 facility using D42 final selected IDs as eligible; preserve its first 600. Entire D42 group and all 108 prior blind-audit group memberships excluded from new tail.",
+  "new_tail": "Mutual eligible top48 P0 neighbors, disjoint proxy groups, descending stable region cost adjusted for global/outer context and core coverage, at most 2 adjacent previous pair midpoints >=.964. Tiers fixed in source before scoring; use strict first then relax. Fill any shortage with individual supported undercovered images and mark that fallback distinctly.",
+  "local": "Normalized cached patches at 3x3/4x4 Gaussian centers; learned frozen visual pooling probe attraction with uniform floor. Per center, allow a one-cell spatial match to relieve framing shift; use lower of the two directional 75th-percentile distances, then lower across scales. Compare perimeter hidden cosine and RGB moments to suppress background-only differences.",
+  "audit": "Compare uniform random C42 pairs with old D42-tail anchors plus nearest eligible visual neighbor; nearest controls matched on global similarity without local-difference scores. Anonymous IDs and within-pair side randomization, train photos only."
+}

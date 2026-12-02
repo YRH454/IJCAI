@@ -1,0 +1,28 @@
+# Code-only release. Local inputs, generated manifests, weights, caches, probe
+# plans, raw logs, and even new directories are ignored by default.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/requirements.txt
+!/docs/
+!/docs/*.md
+!/agri_retrieval/
+!/agri_retrieval/*.py
+!/agriculture/
+!/agriculture/*.py
+!/agriculture/policy.json
+!/regional/
+!/regional/*.py
+!/bench/
+!/bench/*.py
+!/bench/external_rsitmd/
+!/bench/external_rsitmd/prepare_rsitmd.py
+!/bench/suite/
+!/bench/suite/*.py
+!/bench/suite/rsicd/
+!/bench/suite/rsicd/prepare_rsicd.py
+!/bench/suite/flickr30k/
+!/bench/suite/flickr30k/prepare_flickr30k.py
+!/tests/
+!/tests/test_*.py
