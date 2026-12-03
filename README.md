@@ -1,6 +1,12 @@
 # Semi-supervised image–text retrieval
 
-在只开放部分训练图英文描述的条件下，未配对训练图能给双向检索带来多少额外收益？这里发布研究代码、评估协议和写作说明。图像、标注、逐图配文、区域框、特征、模型实现与权重均不随仓库分发。
+在只开放部分训练图英文描述的条件下，未配对训练图能给双向检索带来多少额外收益？这里发布研究代码、评估协议和写作说明。数据、逐图配文、区域框、缓存和模型权重不随仓库分发。
+
+**模型源码：** [SigLIP 2 检索学生与训练目标](agri_retrieval/model.py) · [供体及目标区域证据接口](agri_retrieval/evidence.py) · [离线匹配](agri_retrieval/scene_set_map.py)与[独立核查](agri_retrieval/scene_set_verify.py) · [可选的原文片段扩展](agri_retrieval/scene_length_match.py)。
+
+公开集模型让整图和裁片共享视觉塔，整句和短语共享文本塔。配对验证先离线完成。训练目标由有标注的整图配文、U 整图与事实集合、U 裁片与原文短语三项组成。这里提供的是已经使用的视觉 FFN 与池化头配置。农业历史主实验仍是下表的整图方案。
+
+安装 [requirements.txt](requirements.txt) 中的依赖后，运行 `python -m unittest discover -s tests -v` 即可用随机初始化的小模型检查接口，无需实验数据或预训练权重。[只读前向示例](agri_retrieval/framework_example.py)（`python -m agri_retrieval.framework_example --help`）说明如何使用本地模型和已有的合格配对。完整离线建库还需本地 spaCy 英语模型 en_core_web_sm，区域提议与核查依赖相应的本地预训练模型；历史训练入口使用私有清单与缓存。[训练种子入口](agri_retrieval/seed_repeats.py)保留三个新增种子 202612014、202612015、202612016。
 
 **起稿入口：** [论文各节、算法和证据的对应关系](docs/manuscript.md)。**运行入口：** [环境、私有输入与命令](docs/reproduction.md)。
 

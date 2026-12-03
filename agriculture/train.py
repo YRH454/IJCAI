@@ -11,6 +11,8 @@ from prefixes import auxiliary, encode_text, load_checked_cache, verify_image_sh
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"bench"))
 from runtime import load_model, seed_all, state_digest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from agri_retrieval.training_seeds import agricultural_order, order_hash
 
 ARM = "ours_3695_merged"
 
@@ -27,7 +29,7 @@ def prepare(run, seed):
     if sha256(path)!=plan["training_manifest_sha256"] or plan["test_used"] or plan["hidden_u_text_used"]:
         raise ValueError("Unverified recipe or incorrect split")
     rows=[json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-    l=plan["l_schedule"][str(seed)]; old=plan["old_sequence"];new=plan["new_sequences"][ARM]
+    l=agricultural_order(plan,seed,len(labels)); old=plan["old_sequence"];new=plan["new_sequences"][ARM]
     ids=[i for step in old+new for b in step for i in b]
     if (len(l)!=len(old) or len(l)!=len(new) or len(l)!=84 or sum(map(len,l))!=10248
         or sorted(ids)!=list(range(3695)) or any(not b or min(b)<0 or max(b)>=len(labels) for b in l)
@@ -93,6 +95,7 @@ def combined_step(model, lc, batch, branches, opt, scaler):
 def fit(args):
     plan,labels,rows,order,old,new=prepare(args.run,args.seed)
     print("Protocol verified: 732 labeled, 3,695 unique pseudo-pairs, 84 steps, 10,248 labeled exposures.",flush=True)
+    print(f"seed={args.seed} labeled_order_sha256={order_hash(order)}",flush=True)
     if args.preflight:return
     if args.output is None or args.output.exists():raise ValueError("Training needs a new --output directory")
     seed_all(args.seed);torch.set_num_threads(4)
@@ -126,6 +129,7 @@ def fit(args):
     args.output.mkdir(parents=True,exist_ok=False)
     torch.save(dict(arm=args.arm,seed=args.seed,tensors={k:model.state_dict()[k].cpu() for k in names}),args.output/"heads.pt")
     receipt=dict(seed=args.seed,arm=args.arm,steps=steps,smoke=bool(args.one_step),plan_sha256=sha256(args.run/"plan.json"),
+                 ordered_l_batches_sha256=order_hash(order[:steps]),
                  weights_sha256=sha256(args.output/"heads.pt"),updates=logs)
     (args.output/"receipt.json").write_text(json.dumps(receipt,indent=2),encoding="utf-8")
 
