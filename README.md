@@ -10,6 +10,8 @@
 
 **新增实验：** [证据约束的双向匹配与训练代码](docs/reciprocal-evidence.md)。局部证据可以单独监督图像区域；整图只接收覆盖完整的组装配文。
 
+**RCSL 融合实验与作图入口：** [整体流程图、候选重排、证据路由、并联辅助梯度](docs/rcsl-evidence.md)。候选重排改伪配对选择；证据路由保留伪配对并重分配整句／区域训练权重。两条分支分别评估。可用 `python -m agri_retrieval.rcsl_example routed` 检查前向和反向接口。
+
 **起稿入口：** [论文各节、算法和证据的对应关系](docs/manuscript.md)。**运行入口：** [环境、私有输入与命令](docs/reproduction.md)。
 
 | 阶段 | 代码 | 输出或对照 |
