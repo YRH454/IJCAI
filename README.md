@@ -8,6 +8,8 @@
 
 安装 [requirements.txt](requirements.txt) 中的依赖后，运行 `python -m unittest discover -s tests -v` 即可用随机初始化的小模型检查接口，无需实验数据或预训练权重。[只读前向示例](agri_retrieval/framework_example.py)（`python -m agri_retrieval.framework_example --help`）说明如何使用本地模型和已有的合格配对。完整离线建库还需本地 spaCy 英语模型 en_core_web_sm，区域提议与核查依赖相应的本地预训练模型；历史训练入口使用私有清单与缓存。[训练种子入口](agri_retrieval/seed_repeats.py)保留三个新增种子 202612014、202612015、202612016。
 
+**新增实验：** [证据约束的双向匹配与训练代码](docs/reciprocal-evidence.md)。局部证据可以单独监督图像区域；整图只接收覆盖完整的组装配文。
+
 **起稿入口：** [论文各节、算法和证据的对应关系](docs/manuscript.md)。**运行入口：** [环境、私有输入与命令](docs/reproduction.md)。
 
 | 阶段 | 代码 | 输出或对照 |
