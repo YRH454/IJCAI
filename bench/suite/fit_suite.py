@@ -1,4 +1,4 @@
-"""Matched FG-CLIP 2 public retrieval runs with an isolated text budget."""
+"""Matched SigLIP 2 public retrieval runs with an isolated text budget."""
 import argparse
 from collections import Counter
 import math

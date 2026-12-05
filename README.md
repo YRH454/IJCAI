@@ -23,3 +23,35 @@
 | 扩展实验 | [区域损失与部分解冻](regional/fit.py)、[原段落内的分句](regional/literal.py)、[同图交换框诊断](agri_retrieval/probe.py) | 分离局部目标、解冻和候选框位置的作用 |
 
 农业完整配文中含有看图复核和补写。自动提名与组句代码可以复算相应批次，不能仅凭代码还原未发布的人工或视觉审阅决定。公开集实验使用独立的自动版本。局部训练属于后续验证，并非历史农业主结果的训练目标。
+
+## 主干与训练规模
+
+公开集与农业集共用同一视觉主干 **SigLIP 2**（SoViT-400m/14）。仅更新最后一个视觉块、注意力池化头与温度参数，共 **15.4 M**，占 394 M 总参数的 **3.9%**。逐项核对：
+
+```
+python -m bench.count_params --expected          # 打印论文报告值
+python -m bench.count_params --checkpoint <DIR>  # 加载 checkpoint 实测
+```
+
+**冻结的 FG-CLIP 2 只出现在离线证据审核链路**（`scene_set_verify.py`、`rcsl_claim_bank.py`、`select_contrast.py`），不参与训练与推理；检索开销与普通双塔模型相同。
+
+## 关键超参数
+
+| 项目 | 取值 | 对应代码 |
+|---|---|---|
+| 互惠门控分位数 τ | 0.70 | `agri_retrieval/reciprocal_evidence.py` (`min_percentile`) |
+| 整图集损失权重 λ_set | 0.15 | `agri_retrieval/model.py` (`set_weight`) |
+| 局部裁片损失权重 λ_region | 0.10 | `agri_retrieval/model.py` (`region_weight`) |
+| 推理融合权重 | 0.8·g + 0.2·ℓ | `agri_retrieval/model.py` (`retrieval_scores`) |
+
+主表（Table 1 / Table 2）全部使用**全局打分** g(q,I)；式 (7) 的局部–全局融合仅在消融表中作为可选项比较。
+
+## 对照方法
+
+`bench/external_baselines.py` 登记了表 1 与表 2 中每个方法的会场、复现入口与同预算重训配置：
+
+```
+python -m bench.external_baselines
+```
+
+同仓库内实现的有 L-only、Caption-only OT、In-batch Hard/Soft-PL、RCSL 与本方法；其余方法按登记表中的条目用各自官方代码在共享主干上重训。

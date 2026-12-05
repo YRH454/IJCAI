@@ -1,4 +1,4 @@
-"""Read isolated RSITMD manifests and encode FG-CLIP 2 frozen prefixes.
+"""Read isolated RSITMD manifests and encode SigLIP 2 frozen prefixes.
 
 Training and evaluation are separate calls. The portable pseudo-caption
 builder uses only retrieved L text and frozen RGB embeddings; it does not

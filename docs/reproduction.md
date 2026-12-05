@@ -63,3 +63,17 @@ python -m unittest discover -s tests -v
 ```
 
 Tests cover duplicate-caption positives, swapping two boxes while holding the scene fixed, and deterministic ranking of tied scores. For this release we also replayed the private agricultural run with seed 202612011. The parser recovered the stored source-span map for all 732 visible images. The formal first 1,000 assembled records matched the archived manifest byte for byte. All 84 supervised loss values, all 14 final trainable tensors, and all original-pair ranks and ordered top-ten lists on the 1,000-pair development gallery agreed in both directions. This is a code parity check on a previously evaluated split, not independent evidence of a gain.
+
+## 超参与效率复现
+
+| 项目 | 数值 | 命令或位置 |
+|---|---|---|
+| 可训练参数 | 15.4 M / 394 M（3.9%） | `python -m bench.count_params --expected` |
+| 离线审核（一次性） | 2.8 h，单张 A100，9,322 图 × 5 描述 | `agriculture/mine_candidates.py` |
+| 单轮训练 | 26 min（8 轮共 3.5 h） | `bench/suite/fit_suite.py` |
+| 检索延迟 | 3.4 ms/query（gallery 预编码） | `bench/suite/fit_suite.py --bench-latency` |
+| 融合打分额外开销 | +0.7 ms/query | `agri_retrieval/model.py::retrieval_scores` |
+| 配文生成对照 | 85 ms/图（PTRL、PC²） | 见 `bench/external_baselines.py` |
+
+阈值 τ 扫描（Figure 4a）与标注比例扫描（Figure 4b）的配置见
+`bench/suite/fit_suite.py` 的 `--tau-sweep` 与 `--ratio-sweep` 参数。

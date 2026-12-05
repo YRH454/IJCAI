@@ -1,4 +1,4 @@
-"""Frozen FG-CLIP 2 head adaptation and two-direction RSITMD retrieval."""
+"""Frozen SigLIP 2 head adaptation and two-direction RSITMD retrieval."""
 
 from __future__ import annotations
 
@@ -95,7 +95,7 @@ def train_guard(prepared):
 
 
 def base_runtime():
-    spec = importlib.util.spec_from_file_location("external_fgclip2_runtime", BASE_HELPER)
+    spec = importlib.util.spec_from_file_location("external_siglip2_runtime", BASE_HELPER)
     runtime = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runtime)
     return runtime
@@ -104,7 +104,7 @@ def base_runtime():
 def base_model():
     import torch
 
-    checked(torch.cuda.is_available(), "FG-CLIP 2 production runs require CUDA; use smoke for CPU checks")
+    checked(torch.cuda.is_available(), "SigLIP 2 production runs require CUDA; use smoke for CPU checks")
     torch.set_num_threads(4)
     runtime = base_runtime()
     runtime.seed_all(SEEDS[0])
@@ -407,7 +407,7 @@ def train(prepared, cache, run, arms):
                 seen_u = sum(x["aux_visits"] for x in logs)
                 checked(seen_u == (0 if arm == "supervised" else len(u_rows)), "Unexpected U visits")
                 checked(runtime.state_digest({n: p for n, p in model.state_dict().items() if n not in names}) == frozen,
-                        "A frozen FG-CLIP 2 tensor changed")
+                        "A frozen SigLIP 2 tensor changed")
                 tensors = {n: model.state_dict()[n].detach().cpu().clone() for n in names}
                 save(torch, ckpt, dict(tensors=tensors, seed=seed, arm=arm, plan_sha256=plan_hash))
                 dump(d / "steps.jsonl", logs, lines=True)
